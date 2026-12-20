@@ -1,24 +1,340 @@
-HTML
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>プライバシーポリシー</title>
+    <title>プライバシーポリシー | ポモペット - 集中タイマー (Pengin Lab)</title>
+    <style>
+        :root {
+            --bg: #fdf8f4;
+            --card: #ffffff;
+            --primary: #e05263;
+            --primary-soft: #fdecef;
+            --text: #2d2624;
+            --muted: #6e6360;
+            --border: #efe5df;
+            --shadow: 0 8px 28px rgba(45, 38, 36, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 32px 16px 64px;
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 1.75rem;
+            line-height: 1.35;
+        }
+
+        .app-name {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: #f2e8e2;
+            padding: 4px;
+            border-radius: 999px;
+            gap: 4px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 7px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--card);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .section {
+            padding-bottom: 22px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        h2 {
+            margin: 0 0 12px;
+            font-size: 1.15rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 1.1em;
+            background: var(--primary);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        p {
+            margin: 0 0 12px;
+            font-size: 0.96rem;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul {
+            margin: 8px 0 12px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-box {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-top: 10px;
+        }
+
+        .contact-box strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .meta {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 24px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        [data-lang="en"] {
+            display: none;
+        }
+
+        body.en [data-lang="ja"] {
+            display: none;
+        }
+
+        body.en [data-lang="en"] {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px 48px;
+            }
+            .card {
+                padding: 24px 18px;
+                border-radius: 16px;
+            }
+            .header h1 {
+                font-size: 1.45rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>プライバシーポリシー</h1>
-    <p>本アプリは、広告配信のためにGoogle AdMobを使用しています。</p>
-    <h2>取得する情報と利用目的</h2>
-    <p>本アプリでは、広告配信を目的として以下の情報を取得することがあります。</p>
-    <ul>
-        <li>広告識別子（Android広告IDなど）</li>
-        <li>デバイス情報、IPアドレス</li>
-    </ul>
-    <h2>第三者提供について</h2>
-    <p>取得した情報は、法令に基づく場合を除き、第三者に提供することはありません。詳細な取り扱いについては、Googleのプライバシーポリシーをご確認ください。</p>
-    <h2>お問い合わせ</h2>
-    <p>本アプリに関するお問い合わせは、以下のメールアドレスまでお願いいたします。<br>
-    Email: penpen.unity@gmail.com</p>
+    <div class="container">
+        <header class="header">
+            <div class="brand-badge">Pengin Lab</div>
+            <h1 data-lang="ja">プライバシーポリシー</h1>
+            <h1 data-lang="en">Privacy Policy</h1>
+            <p class="app-name" data-lang="ja">対象アプリ：ポモペット - 集中タイマー</p>
+            <p class="app-name" data-lang="en">App: PomoPet: Focus Timer</p>
+
+            <div class="lang-switch" role="tablist" aria-label="Language switcher">
+                <button class="lang-btn active" id="btn-ja" onclick="setLang('ja')">日本語</button>
+                <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+            </div>
+        </header>
+
+        <!-- 日本語版 -->
+        <main class="card" data-lang="ja">
+            <section class="section">
+                <h2>1. はじめに</h2>
+                <p>Pengin Lab（以下「当方」）は、スマートフォン向けアプリ「ポモペット - 集中タイマー」（以下「本アプリ」）における利用者のプライバシーを尊重し、個人情報の保護に努めます。本プライバシーポリシーでは、本アプリにおける情報の取り扱いについて説明します。</p>
+            </section>
+
+            <section class="section">
+                <h2>2. 広告配信と取得する情報</h2>
+                <p>本アプリでは、第三者配信の広告サービスとして <strong>Google AdMob</strong>（Google LLC）を利用しています。広告配信や不正防止、パフォーマンス改善のため、広告配信事業者が以下の情報を自動的に取得・利用する場合があります。</p>
+                <ul>
+                    <li>広告識別子（Android 広告 ID など）</li>
+                    <li>デバイス情報、おおよその位置情報（IPアドレス等に基づくもの）</li>
+                    <li>アプリの操作履歴（広告の表示・タップ等のインタラクション）</li>
+                    <li>クラッシュログおよび診断情報</li>
+                </ul>
+                <p>これらの情報の取り扱いおよびパーソナライズ広告の設定については、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>および<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer">Google の広告に関するポリシー</a>をご確認ください。</p>
+            </section>
+
+            <section class="section">
+                <h2>3. アプリ内データの保存について</h2>
+                <p>本アプリで記録されるタイマー設定、集中履歴、仲間の解放状況などのデータは、すべてお客様の端末内（ローカルストレージ）にのみ保存されます。当方が独自にこれらのデータを外部サーバーへ送信・収集することはありません。</p>
+            </section>
+
+            <section class="section">
+                <h2>4. 第三者への提供</h2>
+                <p>当方は、法令に基づく場合または上記広告配信サービス（Google AdMob）による自動取得を除き、利用者の情報を第三者へ提供いたしません。</p>
+            </section>
+
+            <section class="section">
+                <h2>5. プライバシーポリシーの変更</h2>
+                <p>本ポリシーの内容は、法令の改正や本アプリの機能変更等に応じて、予告なく変更されることがあります。変更後のプライバシーポリシーは、本ページに掲載された時点から効力を生じるものとします。</p>
+            </section>
+
+            <section class="section">
+                <h2>6. お問い合わせ</h2>
+                <p>本アプリおよび本プライバシーポリシーに関するお問い合わせは、下記までご連絡ください。</p>
+                <div class="contact-box">
+                    <strong>開発者 / Developer</strong>
+                    Pengin Lab<br>
+                    Email: <a href="mailto:penpen.unity@gmail.com">penpen.unity@gmail.com</a>
+                </div>
+            </section>
+
+            <div class="meta">最終更新日：2026年12月20日</div>
+        </main>
+
+        <!-- English Version -->
+        <main class="card" data-lang="en">
+            <section class="section">
+                <h2>1. Introduction</h2>
+                <p>Pengin Lab ("we", "our", or "us") respects your privacy and is committed to protecting it. This Privacy Policy explains how information is handled in the mobile application "PomoPet: Focus Timer" (the "App").</p>
+            </section>
+
+            <section class="section">
+                <h2>2. Advertising &amp; Collected Information</h2>
+                <p>The App uses <strong>Google AdMob</strong> (provided by Google LLC) to display advertisements. To serve ads, prevent fraud, and improve performance, Google AdMob may automatically collect and share the following types of data:</p>
+                <ul>
+                    <li>Device or other IDs (such as Android Advertising ID)</li>
+                    <li>Approximate location (e.g., derived from IP address) and device information</li>
+                    <li>App activity (such as ad impressions and interactions)</li>
+                    <li>Crash logs and diagnostics</li>
+                </ul>
+                <p>For more details on how Google handles data and how to manage personalized ad settings, please review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Policies</a>.</p>
+            </section>
+
+            <section class="section">
+                <h2>3. Local Data Storage</h2>
+                <p>All app-specific data—such as timer preferences, focus history, and unlocked companions—is stored exclusively on your device's local storage. We do not transmit or collect this data on any external server.</p>
+            </section>
+
+            <section class="section">
+                <h2>4. Third-Party Sharing</h2>
+                <p>Except as required by law or as automatically processed by the third-party advertising SDK (Google AdMob) described above, we do not share user data with third parties.</p>
+            </section>
+
+            <section class="section">
+                <h2>5. Changes to This Policy</h2>
+                <p>We may update this Privacy Policy from time to time to reflect changes in laws or app features. Any updates will take effect immediately upon being posted on this page.</p>
+            </section>
+
+            <section class="section">
+                <h2>6. Contact Us</h2>
+                <p>If you have any questions regarding the App or this Privacy Policy, please contact us at:</p>
+                <div class="contact-box">
+                    <strong>Developer</strong>
+                    Pengin Lab<br>
+                    Email: <a href="mailto:penpen.unity@gmail.com">penpen.unity@gmail.com</a>
+                </div>
+            </section>
+
+            <div class="meta">Last Updated: December 20, 2026</div>
+        </main>
+
+        <footer class="footer">
+            &copy; 2026 Pengin Lab. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            const isEn = lang === 'en';
+            document.body.classList.toggle('en', isEn);
+            document.documentElement.lang = lang;
+            document.getElementById('btn-ja').classList.toggle('active', !isEn);
+            document.getElementById('btn-en').classList.toggle('active', isEn);
+        }
+    </script>
 </body>
 </html>
