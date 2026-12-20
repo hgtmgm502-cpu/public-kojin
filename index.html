@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>プライバシーポリシー | ポモペット - 集中タイマー (Pengin Lab)</title>
+    <title>Pengin Lab | Mobile Apps &amp; Games</title>
     <style>
         :root {
-            --bg: #fdf8f4;
-            --card: #ffffff;
-            --primary: #e05263;
-            --primary-soft: #fdecef;
-            --text: #2d2624;
-            --muted: #6e6360;
-            --border: #efe5df;
-            --shadow: 0 8px 28px rgba(45, 38, 36, 0.06);
+            --bg: #0b0f17;
+            --surface: #131a26;
+            --surface-hover: #1a2333;
+            --accent: #7dd3fc;
+            --accent-deep: #38bdf8;
+            --pomopet: #f4727e;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: rgba(148, 163, 184, 0.16);
         }
 
         * {
@@ -22,54 +23,53 @@
 
         body {
             margin: 0;
-            padding: 32px 16px 64px;
             font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
             background-color: var(--bg);
             color: var(--text);
-            line-height: 1.8;
+            line-height: 1.75;
             -webkit-font-smoothing: antialiased;
         }
 
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
         .container {
-            max-width: 760px;
+            max-width: 920px;
             margin: 0 auto;
+            padding: 0 20px;
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 24px;
+        /* Header / Nav */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
         }
 
-        .brand-badge {
-            display: inline-block;
-            background: var(--primary-soft);
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.82rem;
-            letter-spacing: 0.06em;
-            padding: 6px 14px;
-            border-radius: 999px;
-            margin-bottom: 12px;
-        }
-
-        .header h1 {
-            margin: 0 0 8px;
-            font-size: 1.75rem;
-            line-height: 1.35;
-        }
-
-        .app-name {
-            margin: 0 0 18px;
-            color: var(--muted);
-            font-size: 0.95rem;
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            background: linear-gradient(90deg, #7dd3fc, #e0f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .lang-switch {
             display: inline-flex;
-            background: #f2e8e2;
-            padding: 4px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 3px;
             border-radius: 999px;
-            gap: 4px;
+            gap: 2px;
         }
 
         .lang-btn {
@@ -77,114 +77,212 @@
             background: transparent;
             color: var(--muted);
             font-weight: 700;
-            font-size: 0.85rem;
-            padding: 7px 18px;
+            font-size: 0.8rem;
+            padding: 6px 14px;
             border-radius: 999px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .lang-btn.active {
-            background: var(--card);
-            color: var(--primary);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            background: var(--accent-deep);
+            color: #0b0f17;
         }
 
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 32px 28px;
-            box-shadow: var(--shadow);
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 64px 0 48px;
         }
 
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            margin: 0 0 14px;
+            font-size: 2.3rem;
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+        }
+
+        .hero p {
+            margin: 0 auto;
+            max-width: 580px;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        /* Section */
         .section {
-            padding-bottom: 22px;
-            margin-bottom: 22px;
-            border-bottom: 1px solid var(--border);
+            padding: 28px 0 44px;
         }
 
-        .section:last-of-type {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        h2 {
-            margin: 0 0 12px;
-            font-size: 1.15rem;
-            color: var(--text);
+        .section-title {
+            font-size: 1.35rem;
+            margin: 0 0 22px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        h2::before {
+        .section-title::before {
             content: "";
-            display: inline-block;
             width: 5px;
-            height: 1.1em;
-            background: var(--primary);
+            height: 1.15em;
+            background: var(--accent-deep);
             border-radius: 4px;
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .app-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(125, 211, 252, 0.35);
+        }
+
+        .app-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .app-icon-placeholder {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fcd34d, #f4727e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
             flex-shrink: 0;
         }
 
-        p {
-            margin: 0 0 12px;
-            font-size: 0.96rem;
+        .app-title {
+            margin: 0 0 4px;
+            font-size: 1.15rem;
+            font-weight: 700;
         }
 
-        p:last-child {
-            margin-bottom: 0;
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
-        ul {
-            margin: 8px 0 12px;
-            padding-left: 20px;
+        .tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--muted);
         }
 
-        li {
-            margin-bottom: 6px;
-            font-size: 0.95rem;
+        .tag.highlight {
+            background: rgba(244, 114, 126, 0.16);
+            color: #fda4af;
         }
 
-        a {
-            color: var(--primary);
+        .app-desc {
+            margin: 0 0 20px;
+            font-size: 0.93rem;
+            color: var(--muted);
+        }
+
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn:hover {
             text-decoration: none;
-            font-weight: 600;
+            opacity: 0.88;
         }
 
-        a:hover {
-            text-decoration: underline;
+        .btn-primary {
+            background: var(--accent-deep);
+            color: #0b0f17;
         }
 
-        .contact-box {
-            background: var(--bg);
+        .btn-outline {
             border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 16px 20px;
-            margin-top: 10px;
+            color: var(--text);
+            background: transparent;
         }
 
-        .contact-box strong {
-            display: block;
-            margin-bottom: 4px;
-            font-size: 0.9rem;
+        .coming-soon {
+            border-style: dashed;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 220px;
             color: var(--muted);
         }
 
-        .meta {
-            text-align: right;
-            font-size: 0.85rem;
+        /* Contact */
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px 26px;
+        }
+
+        .contact-card p {
+            margin: 0 0 8px;
             color: var(--muted);
-            margin-top: 24px;
+            font-size: 0.95rem;
         }
 
         .footer {
             text-align: center;
-            margin-top: 28px;
-            font-size: 0.82rem;
+            padding: 36px 0 48px;
             color: var(--muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border);
+            margin-top: 24px;
         }
 
         [data-lang="en"] {
@@ -200,127 +298,91 @@
         }
 
         @media (max-width: 600px) {
-            body {
-                padding: 20px 12px 48px;
+            .hero {
+                padding: 44px 0 32px;
             }
-            .card {
-                padding: 24px 18px;
-                border-radius: 16px;
-            }
-            .header h1 {
-                font-size: 1.45rem;
+            .hero h1 {
+                font-size: 1.75rem;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <header class="header">
-            <div class="brand-badge">Pengin Lab</div>
-            <h1 data-lang="ja">プライバシーポリシー</h1>
-            <h1 data-lang="en">Privacy Policy</h1>
-            <p class="app-name" data-lang="ja">対象アプリ：ポモペット - 集中タイマー</p>
-            <p class="app-name" data-lang="en">App: PomoPet: Focus Timer</p>
-
+        <header class="topbar">
+            <div class="logo-text">Pengin Lab</div>
             <div class="lang-switch" role="tablist" aria-label="Language switcher">
                 <button class="lang-btn active" id="btn-ja" onclick="setLang('ja')">日本語</button>
                 <button class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
             </div>
         </header>
 
-        <!-- 日本語版 -->
-        <main class="card" data-lang="ja">
-            <section class="section">
-                <h2>1. はじめに</h2>
-                <p>Pengin Lab（以下「当方」）は、スマートフォン向けアプリ「ポモペット - 集中タイマー」（以下「本アプリ」）における利用者のプライバシーを尊重し、個人情報の保護に努めます。本プライバシーポリシーでは、本アプリにおける情報の取り扱いについて説明します。</p>
-            </section>
+        <section class="hero">
+            <div class="hero-badge">Indie App Studio</div>
+            <h1>Pengin Lab</h1>
+            <p data-lang="ja">毎日の作業や勉強をちょっと楽しく、心地よく続けるためのモバイルアプリ・ゲームを制作しています。</p>
+            <p data-lang="en">Crafting cozy, helpful mobile apps and games to make your everyday focus and routines more enjoyable.</p>
+        </section>
 
-            <section class="section">
-                <h2>2. 広告配信と取得する情報</h2>
-                <p>本アプリでは、第三者配信の広告サービスとして <strong>Google AdMob</strong>（Google LLC）を利用しています。広告配信や不正防止、パフォーマンス改善のため、広告配信事業者が以下の情報を自動的に取得・利用する場合があります。</p>
-                <ul>
-                    <li>広告識別子（Android 広告 ID など）</li>
-                    <li>デバイス情報、おおよその位置情報（IPアドレス等に基づくもの）</li>
-                    <li>アプリの操作履歴（広告の表示・タップ等のインタラクション）</li>
-                    <li>クラッシュログおよび診断情報</li>
-                </ul>
-                <p>これらの情報の取り扱いおよびパーソナライズ広告の設定については、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>および<a href="https://policies.google.com/technologies/ads?hl=ja" target="_blank" rel="noopener noreferrer">Google の広告に関するポリシー</a>をご確認ください。</p>
-            </section>
+        <section class="section">
+            <h2 class="section-title" data-lang="ja">アプリ一覧</h2>
+            <h2 class="section-title" data-lang="en">Apps</h2>
 
-            <section class="section">
-                <h2>3. アプリ内データの保存について</h2>
-                <p>本アプリで記録されるタイマー設定、集中履歴、仲間の解放状況などのデータは、すべてお客様の端末内（ローカルストレージ）にのみ保存されます。当方が独自にこれらのデータを外部サーバーへ送信・収集することはありません。</p>
-            </section>
+            <div class="app-grid">
+                <!-- PomoPet Card -->
+                <article class="app-card">
+                    <div>
+                        <div class="app-card-header">
+                            <div class="app-icon-placeholder" aria-hidden="true">🍅</div>
+                            <div>
+                                <h3 class="app-title" data-lang="ja">ポモペット - 集中タイマー</h3>
+                                <h3 class="app-title" data-lang="en">PomoPet: Focus Timer</h3>
+                                <div class="tag-row">
+                                    <span class="tag highlight">Android</span>
+                                    <span class="tag" data-lang="ja">無料</span>
+                                    <span class="tag" data-lang="en">Free</span>
+                                    <span class="tag" data-lang="ja">仕事効率化</span>
+                                    <span class="tag" data-lang="en">Productivity</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="app-desc" data-lang="ja">
+                            集中するほど森の動物やドラゴンなど全20体の仲間が集まるポモドーロ育成タイマー。長押しエサやり、選べる作業用BGM10曲、集中統計レポートを搭載。
+                        </p>
+                        <p class="app-desc" data-lang="en">
+                            A cozy Pomodoro focus timer where you earn treats to feed and collect 20 adorable woodland animals and dragons, complete with 10 focus BGM tracks and progress charts.
+                        </p>
+                    </div>
 
-            <section class="section">
-                <h2>4. 第三者への提供</h2>
-                <p>当方は、法令に基づく場合または上記広告配信サービス（Google AdMob）による自動取得を除き、利用者の情報を第三者へ提供いたしません。</p>
-            </section>
+                    <div class="card-actions">
+                        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=jp.penguinlab.pl001" target="_blank" rel="noopener noreferrer">
+                            Google Play
+                        </a>
+                        <a class="btn btn-outline" href="./pomopet/privacy.html" data-lang="ja">プライバシーポリシー</a>
+                        <a class="btn btn-outline" href="./pomopet/privacy.html" data-lang="en">Privacy Policy</a>
+                    </div>
+                </article>
 
-            <section class="section">
-                <h2>5. プライバシーポリシーの変更</h2>
-                <p>本ポリシーの内容は、法令の改正や本アプリの機能変更等に応じて、予告なく変更されることがあります。変更後のプライバシーポリシーは、本ページに掲載された時点から効力を生じるものとします。</p>
-            </section>
+                <!-- Coming Soon Card -->
+                <article class="app-card coming-soon">
+                    <div>
+                        <p style="margin: 0 0 6px; font-weight: 700; color: var(--text);">Coming Soon...</p>
+                        <p style="margin: 0; font-size: 0.88rem;" data-lang="ja">新しいアプリを準備中です。</p>
+                        <p style="margin: 0; font-size: 0.88rem;" data-lang="en">More apps are on the way.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
 
-            <section class="section">
-                <h2>6. お問い合わせ</h2>
-                <p>本アプリおよび本プライバシーポリシーに関するお問い合わせは、下記までご連絡ください。</p>
-                <div class="contact-box">
-                    <strong>開発者 / Developer</strong>
-                    Pengin Lab<br>
-                    Email: <a href="mailto:penpen.unity@gmail.com">penpen.unity@gmail.com</a>
-                </div>
-            </section>
-
-            <div class="meta">最終更新日：2026年12月20日</div>
-        </main>
-
-        <!-- English Version -->
-        <main class="card" data-lang="en">
-            <section class="section">
-                <h2>1. Introduction</h2>
-                <p>Pengin Lab ("we", "our", or "us") respects your privacy and is committed to protecting it. This Privacy Policy explains how information is handled in the mobile application "PomoPet: Focus Timer" (the "App").</p>
-            </section>
-
-            <section class="section">
-                <h2>2. Advertising &amp; Collected Information</h2>
-                <p>The App uses <strong>Google AdMob</strong> (provided by Google LLC) to display advertisements. To serve ads, prevent fraud, and improve performance, Google AdMob may automatically collect and share the following types of data:</p>
-                <ul>
-                    <li>Device or other IDs (such as Android Advertising ID)</li>
-                    <li>Approximate location (e.g., derived from IP address) and device information</li>
-                    <li>App activity (such as ad impressions and interactions)</li>
-                    <li>Crash logs and diagnostics</li>
-                </ul>
-                <p>For more details on how Google handles data and how to manage personalized ad settings, please review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Policies</a>.</p>
-            </section>
-
-            <section class="section">
-                <h2>3. Local Data Storage</h2>
-                <p>All app-specific data—such as timer preferences, focus history, and unlocked companions—is stored exclusively on your device's local storage. We do not transmit or collect this data on any external server.</p>
-            </section>
-
-            <section class="section">
-                <h2>4. Third-Party Sharing</h2>
-                <p>Except as required by law or as automatically processed by the third-party advertising SDK (Google AdMob) described above, we do not share user data with third parties.</p>
-            </section>
-
-            <section class="section">
-                <h2>5. Changes to This Policy</h2>
-                <p>We may update this Privacy Policy from time to time to reflect changes in laws or app features. Any updates will take effect immediately upon being posted on this page.</p>
-            </section>
-
-            <section class="section">
-                <h2>6. Contact Us</h2>
-                <p>If you have any questions regarding the App or this Privacy Policy, please contact us at:</p>
-                <div class="contact-box">
-                    <strong>Developer</strong>
-                    Pengin Lab<br>
-                    Email: <a href="mailto:penpen.unity@gmail.com">penpen.unity@gmail.com</a>
-                </div>
-            </section>
-
-            <div class="meta">Last Updated: December 20, 2026</div>
-        </main>
+        <section class="section">
+            <h2 class="section-title" data-lang="ja">お問い合わせ</h2>
+            <h2 class="section-title" data-lang="en">Contact</h2>
+            <div class="contact-card">
+                <p data-lang="ja">アプリに関するご質問・不具合報告・ご要望は、以下のメールアドレスまでご連絡ください。</p>
+                <p data-lang="en">For questions, bug reports, or feedback regarding our apps, please contact us via email:</p>
+                <a href="mailto:penpen.unity@gmail.com">penpen.unity@gmail.com</a>
+            </div>
+        </section>
 
         <footer class="footer">
             &copy; 2026 Pengin Lab. All rights reserved.
